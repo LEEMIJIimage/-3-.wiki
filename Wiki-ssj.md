@@ -17,7 +17,7 @@ console.log('hi') //주석입니다.
 
 ***
 
-[ㅇㅊㅇㅊㅇㅊ](www.naver.com)
+[ㅇㅊㅇㅊㅇㅊ](http://www.naver.com)
 
 ㅈㅈㅇㅈㅇ
 
