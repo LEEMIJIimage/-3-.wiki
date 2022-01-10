@@ -45,7 +45,6 @@ console.log(1) ... console.log(100)까지 하나하나 타이핑 해야하는데
 
 이 때 반복문을 사용해서 내 일을 줄인다.
 
-​
 + 코드
 ```javascript
 for (let i=0; i < 100; i++){
