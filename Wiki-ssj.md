@@ -2,13 +2,10 @@
 -----------
 
  1.AJAX
-ASYNCHRONOUS JavaScript And XML
- 웹페이지에서 동적으로 서버에게 데이터를 주고받을 수 있는 기술.
+ASYNCHRONOUS JavaScript And XML 웹페이지에서 동적으로 서버에게 데이터를 주고받을 수 있는 기술.
 
   2.XHR 
-→XMLHttpRequest
-  →브라우저 API에서 제공하는 오브젝트 중 하나로 이 오브젝트를 이용하면 간단하게 서버에게
-  데이터를 요청하고 받아올 수가 있다.
+→XMLHttpRequest→ 브라우저 API에서 제공하는 오브젝트 중 하나로 이 오브젝트를 이용하면 간단하게 서버에게데이터를 요청하고 받아올 수가 있다.
 
   3.JSON 
 →JavaScript Object Notation
