@@ -5,11 +5,11 @@
 ASYNCHRONOUS JavaScript And XML 웹페이지에서 동적으로 서버에게 데이터를 주고받을 수 있는 기술.
 
   2.XHR 
-→XMLHttpRequest→ 브라우저 API에서 제공하는 오브젝트 중 하나로 이 오브젝트를 이용하면 간단하게 서버에게데이터를 요청하고 받아올 수가 있다.
+XMLHttpRequest 브라우저 API에서 제공하는 오브젝트 중 하나로 이 오브젝트를 이용하면 간단하게 서버에게데이터를 요청하고 받아올 수가 있다.
 
   3.JSON 
-→JavaScript Object Notation
- →1999년도 ECMASCript 3번째 버전에 쓰였던 이 오브젝트에서 큰 영감을 받아서 만들어진 데이터 포맷, JSON은 브라우저뿐만 아니라 모바일에서 서버와 데이터를 주고받을 때 또는 서버와 통신을 하지 않아도 오브젝트를 파일시스템에 저장할 때도 이 JSON 데이터 타입을 많이 이용하고 있다.
+JavaScript Object Notation
+ 1999년도 ECMASCript 3번째 버전에 쓰였던 이 오브젝트에서 큰 영감을 받아서 만들어진 데이터 포맷, JSON은 브라우저뿐만 아니라 모바일에서 서버와 데이터를 주고받을 때 또는 서버와 통신을 하지 않아도 오브젝트를 파일시스템에 저장할 때도 이 JSON 데이터 타입을 많이 이용하고 있다.
 
 * simplest data interchage format
 * lightweight text-bases structure
