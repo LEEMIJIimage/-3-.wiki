@@ -14,12 +14,12 @@ XMLHttpRequest
 JavaScript Object Notation
  1999년도 ECMASCript 3번째 버전에 쓰였던 이 오브젝트에서 큰 영감을 받아서 만들어진 데이터 포맷, JSON은 브라우저뿐만 아니라 모바일에서 서버와 데이터를 주고받을 때 또는 서버와 통신을 하지 않아도 오브젝트를 파일시스템에 저장할 때도 이 JSON 데이터 타입을 많이 이용하고 있다.
 
-*simplest data interchage format
-*lightweight text-bases structure
-*easy to read
-*key-value pairs
-*used for serialization and transmission of data between the network the network connection
-* **independent programming language and platform**
++simplest data interchage format
++lightweight text-bases structure
++easy to read
++key-value pairs
++used for serialization and transmission of data between the network the network connection
++ **independent programming language and platform**
 
 
 
