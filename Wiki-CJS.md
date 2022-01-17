@@ -1,6 +1,7 @@
-# //리엑트 hook(useState사용),onchange이벤트 사용
+# 코드 백업
+## 리엑트 hook(useState사용),onchange이벤트 사용
 
-
+```javascript
 import { useState } from 'react';
 //import './App.css';
 import styled from 'styled-components';
@@ -23,3 +24,4 @@ function Text(){
   )
 }
 export default Text;
+```
