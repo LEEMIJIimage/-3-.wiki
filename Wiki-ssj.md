@@ -3,7 +3,7 @@
 
  >1.AJAX
 ASYNCHRONOUS JavaScript And XML
- 웹페이지에서 동적으로 서버에게 데이터를 주고받을 수 있는 기술.
+ ->웹페이지에서 동적으로 서버에게 데이터를 주고받을 수 있는 기술.
 
   2.XHR 
 XMLHttpRequest
