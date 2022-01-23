@@ -1,3 +1,70 @@
+20220123 작성
+-----------
+
+
+
+
+
+
+
+* Parameters
+ -> premitive parameters: passed by value
+ -> object parameters: passed by reference
+
+* Function
++ 코드
+```javascript
+ // Function
+ // - fundamental building block in the program
+ // - subprogram can be used multiple times
+ // - performs a task or calculates a value
+///1. Function declaration
+  // function name(param1, param2) {  body... return; }
+  //one function === one thing
+  //naming: doSomething, command, verb
+  //e.g. createCardAndPoint -> createCard, createPoint
+  //function is object in JS
+```
+
+*Equality 
++ 코드
+```javascript
+const stringFive = '5';
+const numberFive = 5;
+
+// == loose equality, with type conversion
+console.log(stringFive == numberFive); // true
+console.log(stringFive != numberFive); // false
+
+// === strict equality no type conversion
+console.log(stringFive === numberFive); // false
+console.log(stringFive !== numberFive); // true
+```
+
+* Logical operators: || (or), && (And), ! (not)
+  -> || (or), finds the first truthy value
+  -> && (and), finds the first falsy value
+  -> ! (not), Opposition
+
+
+* Increment and decrement operators
++ 코드
+```javascript
+let counter = 2;
+const preIncrement = ++counter;
+//counter = counter +1;
+//preIncrement = counter;
+console.log(`preIncrement: ${preIncrement}, counter: ${counter}`); 
+//결과값 -> preIncrement: 3, counter: 3
+
+let counter = 2;
+const postIncrement = counter++;
+//postIncrement = counter;
+//counter = counter + 1;
+console.log(`postIncrement: ${postIncrement}, counter: ${counter}`);
+//결과값-> postIncrement: 3, counter: 4
+```
+***
 20220117 공부 진행사항
 -----------
 
