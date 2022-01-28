@@ -9,3 +9,123 @@
 아두이노와 node.js 서버 연결
 
 
+'''
+#include <Servo.h>
+#include <DHT.h>
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+
+// MMB BD HW Pin Assgnment 
+#define LIGHTPIN 4
+#define SERVOPIN 9
+#define DHTTYPE DHT11
+#define DHTPIN 12
+#define FAN_PIN 32
+int RBG_R = 23; 
+int RBG_G = 35; 
+int RBG_B = 36; 
+
+#define DEBUG 1
+
+
+// Global variable (전역변수 정의)
+int angle = 0;
+int get_co2_ppm = 0; 
+float temperature, humidity; 
+int cdcValue = 0;
+int waterValue = 0;
+int lightOutput = 0;
+int fanOutput = 0;
+
+int timeout = 0; 
+
+
+char sData[64] = { 0x00, };
+char rData[32] = { 0x00, };
+char nData[32] = { 0x00, };
+int rPos = 0;
+int nPos = 0;
+int right = 10;
+int displayToggle = 1;
+
+DHT dht(DHTPIN, DHTTYPE);
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+Servo servo; 
+
+void printLCD(int col, int row , char *str) {
+    for(int i=0 ; i < strlen(str) ; i++){
+      lcd.setCursor(col+i , row);
+      lcd.print(str[i]);
+    }
+}
+
+void setup() {
+  // HW I/O define   
+  pinMode(LIGHTPIN, OUTPUT);
+  pinMode(FAN_PIN, OUTPUT);
+  
+  dht.begin();
+  analogWrite(LIGHTPIN, 50);//LED 제어
+  
+  
+  lcd.init();
+  lcd.backlight();
+  printLCD(0, 0, "Smart Farm ");
+  printLCD(0, 1, "Are You Ready? "); 
+
+  Serial.begin(9600); // Serial Monitor for Debug  
+  Serial1.begin(9600);  //Bluetooth Module
+  Serial.println("START");
+  digitalWrite(FAN_PIN, 1);
+ }
+
+
+
+void loop() { // put your main code here, to run repeatedly:
+	
+	timeout += 1;
+	if(timeout % 10 == 0) {
+
+	cdcValue = analogRead(A0); // Analog adc Value 
+	//Serial.print(cdcValue); Serial.print(",");
+	  
+	waterValue = analogRead(A1);
+  waterValue = 100 - waterValue/10; //% Display
+	// Serial.print(waterValue); Serial.print(",");
+   
+	int humidity = dht.readHumidity();
+	int temperature = dht.readTemperature();
+
+	lcd.clear();
+  memset(sData, 0x00, 64);
+  sprintf(sData, "tem %02dC Pho %04d ", (int)temperature,cdcValue) ;
+  printLCD(0, 0, sData);
+  memset(sData, 0x00, 64);
+  sprintf(sData, "hum %02d%% soi %03d%%", (int)humidity, waterValue);
+  printLCD(0, 1, sData);
+
+  sprintf(sData,"{ \"temp\":%02d,\"humidity\":%02d,\"cdc\":%-04d,\"water\":%-04d,\"co2\":%-04d }", 
+      (int)temperature, (int)humidity,cdcValue, waterValue, get_co2_ppm); 
+      //%-04d 변수 4자리 표현 (-) 0표시를 제거하는 명령, (int)temperature 형변환 foat=>int      
+
+
+
+  delay(1000);
+  
+  Serial.print(humidity);
+  Serial.print(",");
+  Serial.print(temperature);
+  Serial.print(",");
+  Serial.print(cdcValue); 
+  Serial.print(",");
+  Serial.print(waterValue);
+  Serial.print("\n");
+
+  
+      
+ }
+}
+
+
+
+'''
