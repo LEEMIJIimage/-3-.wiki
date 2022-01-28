@@ -1,6 +1,5 @@
 20220127 진행상황
 
-아두이노 코드
 
 온도, 습도, 조도, 토양수분도, 팬모터 제어
 
@@ -9,6 +8,8 @@
 아두이노와 node.js 서버 연결
 
 
+
+아두이노에서 센서값 받아오는 아두이노 코드
 ```
 #include <Servo.h>
 #include <DHT.h>
@@ -130,7 +131,7 @@ void loop() { // put your main code here, to run repeatedly:
 
 ```
 
-
+아두이노에서 센서값 받아오는 js 코드
 
 ```
 const SerialPort = require('serialport')
