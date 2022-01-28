@@ -9,7 +9,7 @@
 아두이노와 node.js 서버 연결
 
 
-'''
+```
 #include <Servo.h>
 #include <DHT.h>
 #include <Wire.h>
@@ -128,4 +128,4 @@ void loop() { // put your main code here, to run repeatedly:
 
 
 
-'''
+```
