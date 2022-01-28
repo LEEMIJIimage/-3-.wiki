@@ -129,3 +129,29 @@ void loop() { // put your main code here, to run repeatedly:
 
 
 ```
+
+
+
+```
+const SerialPort = require('serialport')
+const Readline = require('@serialport/parser-readline')
+const port = new SerialPort('COM5',{
+    baudRate:9600
+});
+
+const parser = port.pipe(new Readline({ delimiter: '\n' }));
+let array = [];
+
+port.on("open",()=>{
+    console.log('serial open');
+});
+
+parser.on("data",(data)=>{
+    console.log('got word from arduino: ', data);
+    data.split(",").map((word)=>array.push(word));
+    console.log(array);
+    array = [];
+    port.write(data);
+});
+
+```
