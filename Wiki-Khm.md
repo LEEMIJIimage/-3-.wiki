@@ -135,9 +135,8 @@ src
 ## 20220203 db 구축
 
 0. mongodb 설치
-
   https://www.mongodb.com/try/download/community
-     
+
     0-1.설치 확인
      mongodb가 설치된 파일에서 cmd를 열어 mongo 입력!
      
@@ -145,13 +144,13 @@ src
     ->위 사진 처럼 뜨면 설치 완료
 
 1. mongoose 설치하기
+/monogoose : mongodb와 nodejs의 사이에서 쉽게 통신할수 있도록 도와주는 라이브러리
 
-   mongodb와 nodejs의 사이에서 쉽게 통신할수 있도록 도와주는 라이브러리
 
-
-2.mongodb와 express 연결
+2. mongodb와 express 연결
 
     2-1. src 폴더안 db.js 생성
+
 ```javascript
     import mongoose from "mongoose";
 
@@ -163,11 +162,15 @@ src
     db.once("open", () => console.log("DB is opened!")); //db와 연결됐을 시 단 한번 호출!
 ```
 
-2-2. db 모델 생성
-    1. src 폴더안 models 폴더 생성
-    2. models 폴더 안 Sensor.js 파일 생성
 
-2-3. Schema
+
+   2-2. db 모델 생성
+   1. src 폴더안 models 폴더 생성
+   2. models 폴더 안 Sensor.js 파일 생성
+
+   2-3. Schema
+
+
 
 ```javascript
     import mongoose from "mongoose";
