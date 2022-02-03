@@ -1,4 +1,4 @@
-20220127 진행상황
+# 20220127 진행상황
 
 
 온도, 습도, 조도, 토양수분도, 팬모터 제어
@@ -155,5 +155,64 @@ parser.on("data",(data)=>{
     array = [];
     port.write(data);
 });
+
+```
+
+# 20220203 진행상황
+```
+const SerialPort = require('serialport')
+const Readline = require('@serialport/parser-readline')
+const port = new SerialPort('COM5',{
+    baudRate:9600
+});
+
+port.on("open",()=>{
+    console.log('serial open');
+});
+
+port.on('data',function(data){
+    console.log('Data: '+ data);
+});
+
+
+setInterval(sendDataFunc, 3000);
+
+
+
+function sendDataFunc(){
+
+
+    port.write('30');
+
+    console.log('Data Send...');
+
+};
+
+```
+#include <Servo.h>
+
+
+Servo myservo;
+int pos=0;
+
+void setup(){
+  myservo.attach(9);
+  Serial.begin(9600);
+  while(!Serial){
+  Serial.println("Servo Mortor");
+  }
+}
+
+void loop(){
+  if(Serial.available()){
+    pos=Serial.parseInt();
+    Serial.print("angel: ");
+    Serial.println(pos);
+    myservo.write(pos);
+    delay(1000);
+  }
+}
+
+```
 
 ```
