@@ -132,5 +132,13 @@ server
 
 
 
-## 20220203 서버 구축
+## 20220203 db 구축
+
+0. mongodb 설치
+
+  https://www.mongodb.com/try/download/community
      
+  0-1.설치 확인
+     mongodb가 설치된 파일에서 cmd를 열어 mongo 입력!
+     
+   
