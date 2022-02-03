@@ -159,6 +159,8 @@ parser.on("data",(data)=>{
 ```
 
 # 20220203 진행상황
+
+servomortor 제어하는 nodejs 코드
 ```
 const SerialPort = require('serialport')
 const Readline = require('@serialport/parser-readline')
@@ -187,7 +189,8 @@ function sendDataFunc(){
     console.log('Data Send...');
 
 };
-
+```
+아두이노 시리얼통신으로 각도 입력받아서 서보모터 돌아가는 코드
 ```
 #include <Servo.h>
 
