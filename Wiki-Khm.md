@@ -186,3 +186,16 @@ src
 
     export default Sensor;  //다른 파일에서 사용하기 위해 export
 ```
+
+
+## CORS 미들웨어 설정
+
+```javascript
+const cors = require('core')
+
+const corsOptions = {
+    origin : '허용하고자 하는 도메인 ("localhost:3000")',
+
+app.use(cors(corsOptions));
+};
+```
