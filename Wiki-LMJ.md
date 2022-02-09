@@ -322,17 +322,18 @@ void loop() {
   Serial.println(waterValue);
   }
 
-  if(Serial.available()>0){
-    if(Serial.find("S")){
-      pos=Serial.parseInt();
-      myservo.write(pos);
-      Serial.println(pos);
-      delay(1000);
-    }else{
-      Serial.read();
+  while(Serial.available()){
+    if(Serial.find("L")){
       LED=Serial.parseInt();
       analogWrite(4,LED);
       Serial.println(LED);
+      delay(1000);
+    }
+    else{
+      Serial.read();
+      pos=Serial.parseInt();
+      myservo.write(pos);
+      Serial.println(pos);
       delay(1000);
     }
   }
