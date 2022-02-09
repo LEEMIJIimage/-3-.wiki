@@ -219,3 +219,116 @@ void loop(){
 ```
 
 ```
+
+# 20220209 진행상황
+```
+#include <Servo.h>
+#include <DHT.h>
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+
+#define LIGHTPIN 4
+#define SERVOPIN 9
+#define DHTTYPE DHT11
+#define DHTPIN 12
+#define FAN_PIN 32
+
+
+int pos = 0;
+int get_co2_ppm = 0; 
+float temperature, humidity; 
+int cdcValue = 0;
+int waterValue = 0;
+int LED = 0;
+int fanOutput = 0;
+int timeout = 0; 
+
+
+char sData[64] = { 0x00, };
+char rData[32] = { 0x00, };
+char nData[32] = { 0x00, };
+
+
+
+DHT dht(DHTPIN, DHTTYPE);
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+Servo myservo; 
+
+void printLCD(int col, int row , char *str) {
+    for(int i=0 ; i < strlen(str) ; i++){
+      lcd.setCursor(col+i , row);
+      lcd.print(str[i]);
+    }
+}
+
+
+
+
+void setup() {
+  myservo.attach(9);
+  
+  pinMode(LIGHTPIN, OUTPUT);
+  pinMode(FAN_PIN, OUTPUT);
+  
+  dht.begin();
+  analogWrite(LIGHTPIN, 255);
+  
+  
+  lcd.init();
+  lcd.backlight();
+  printLCD(0, 0, "Smart Farm ");
+  printLCD(0, 1, "Are You Ready? "); 
+
+  Serial.begin(9600);
+  digitalWrite(FAN_PIN, 1);
+ }
+
+
+
+void loop() {
+  
+  timeout += 1;
+  if(timeout % 10 == 0) {
+  cdcValue = analogRead(A0);
+  waterValue = analogRead(A1);
+  waterValue = 100 - waterValue/10;
+  
+  int humidity = dht.readHumidity();
+  int temperature = dht.readTemperature();
+
+  lcd.clear();
+  memset(sData, 0x00, 64);
+  sprintf(sData, "tem %02dC Pho %04d ", (int)temperature,cdcValue) ;
+  printLCD(0, 0, sData);
+  memset(sData, 0x00, 64);
+  sprintf(sData, "hum %02d%% soi %03d%%", (int)humidity, waterValue);
+  printLCD(0, 1, sData);
+  sprintf(sData,"{ \"temp\":%02d,\"humidity\":%02d,\"cdc\":%-04d,\"water\":%-04d,\"co2\":%-04d }", 
+      (int)temperature, (int)humidity,cdcValue, waterValue, get_co2_ppm); 
+
+  delay(1000);
+
+  Serial.print(humidity);
+  Serial.print(",");
+  Serial.print(temperature);
+  Serial.print(",");
+  Serial.print(cdcValue); 
+  Serial.print(",");
+  Serial.println(waterValue);
+  }
+
+  if(Serial.available()>0){
+    if(Serial.find("L")){
+      LED=Serial.parseInt();
+      analogWrite(4,LED);
+      delay(1000);
+      
+    }
+    if(Serial.find("S")){
+      pos=Serial.parseInt();
+      myservo.write(pos);
+      delay(1000);
+    }
+  }
+}
+```
