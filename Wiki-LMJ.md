@@ -221,6 +221,7 @@ void loop(){
 ```
 
 # 20220209 진행상황
+
 ```
 #include <Servo.h>
 #include <DHT.h>
@@ -331,4 +332,5 @@ void loop() {
     }
   }
 }
+
 ```
