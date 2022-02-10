@@ -321,6 +321,13 @@ void loop() {
   Serial.print(",");
   Serial.println(waterValue);
   }
+  //servo
+  if(waterValue<50){
+    myservo.write(90);
+    delay(1000);
+  }
+  
+
 
   while(Serial.available()){
     if(Serial.find("L")){
@@ -329,13 +336,7 @@ void loop() {
       Serial.println(LED);
       delay(1000);
     }
-    else{
-      Serial.read();
-      pos=Serial.parseInt();
-      myservo.write(pos);
-      Serial.println(pos);
-      delay(1000);
-    }
+
   }
   
 }
